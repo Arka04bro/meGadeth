@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Identify Artifact{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Identify Artifact</h1>
+<p class="subtitle">Upload an artifact image for classification and analysis.</p>
+
+<div class="card">
+    <form method="post" enctype="multipart/form-data" action="/identify">
+        <div class="upload-zone" id="uploadZone">
+            <div class="upload-icon">&#128247;</div>
+            <p><strong>Tap to select a photo</strong> or drag and drop</p>
+            <p>Supports JPG, PNG (max {{ config.MAX_UPLOAD_SIZE_MB if config else 10 }}MB)</p>
+            <input type="file" name="image" accept="image/*" capture="environment" style="display:none" required>
+            <img class="upload-preview" id="uploadPreview" alt="Preview">
+        </div>
+
+        <div class="form-group">
+            <label for="location">Location (optional)</label>
+            <input type="text" id="location" name="location" placeholder="e.g., Grid square N5/E10, layer 3"
+                   value="{{ location if location else '' }}">
+        </div>
+
+        <div class="form-group">
+            <label for="notes">Notes (optional)</label>
+            <textarea id="notes" name="notes" placeholder="Any observations about the find context...">{{ notes if notes else '' }}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Analyze Artifact</button>
+    </form>
+</div>
+
+{% if result %}
+<div class="result-section">
+    <h2 class="page-title">Classification Results</h2>
+
+    {% if image_url %}
+    <img src="{{ image_url }}" alt="Uploaded artifact" class="result-image">
+    {% endif %}
+
+    <div class="result-top">
+        <div>
+            <span class="type-name">{{ result.top_category | title }}</span>
+        </div>
+        <span class="confidence-badge badge-{{ result.confidence_level }}">
+            {{ (result.top_confidence * 100) | round(1) }}% &mdash; {{ result.confidence_level }} confidence
+        </span>
+    </div>
+
+    <div class="card">
+        <h3 class="card-title">All Categories</h3>
+        {% for score in result.all_scores %}
+        <div class="confidence-bar-container">
+            <div class="confidence-label">
+                <span>{{ score.display_name }}</span>
+                <span>{{ (score.confidence * 100) | round(1) }}%</span>
+            </div>
+            <div class="confidence-bar">
+                {% if score.confidence >= 0.8 %}
+                    {% set bar_class = "confidence-high" %}
+                {% elif score.confidence >= 0.5 %}
+                    {% set bar_class = "confidence-medium" %}
+                {% else %}
+                    {% set bar_class = "confidence-low" %}
+                {% endif %}
+                <div class="confidence-fill {{ bar_class }}" style="width: {{ (score.confidence * 100) | round(1) }}%"></div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h3 class="card-title">Preliminary Analysis</h3>
+        <div class="analysis-text">{{ result.analysis }}</div>
+    </div>
+
+    <!-- Save to catalog form -->
+    <div class="card">
+        <h3 class="card-title">Save to Catalog</h3>
+        <form method="post" action="/catalog/save">
+            <input type="hidden" name="primary_type" value="{{ result.top_category }}">
+            <input type="hidden" name="confidence" value="{{ result.top_confidence }}">
+            <input type="hidden" name="confidence_level" value="{{ result.confidence_level }}">
+            <input type="hidden" name="all_scores_json" value='{{ all_scores_json }}'>
+            <input type="hidden" name="image_path" value="{{ image_url }}">
+
+            <div class="form-group">
+                <label for="site_name">Site Name</label>
+                <input type="text" id="site_name" name="site_name" placeholder="e.g., Tell Megiddo, Trench B">
+            </div>
+
+            <div class="form-group">
+                <label for="save_location">Location / Grid Reference</label>
+                <input type="text" id="save_location" name="location" value="{{ location if location else '' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="layer_context">Layer / Context Number</label>
+                <input type="text" id="layer_context" name="layer_context" placeholder="e.g., Context 105">
+            </div>
+
+            <div class="form-group">
+                <label for="save_notes">Notes</label>
+                <textarea id="save_notes" name="notes">{{ notes if notes else '' }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="finder">Finder</label>
+                <input type="text" id="finder" name="finder" placeholder="Your name">
+            </div>
+
+            <div class="action-row">
+                <button type="submit" class="btn btn-secondary">Save to Catalog</button>
+                <a href="/identify" class="btn btn-outline">Analyze Another</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Artifact Detail{% endblock %}
+
+{% block content %}
+{% if artifact %}
+<h1 class="page-title">{{ artifact.artifact_id }}</h1>
+
+<div class="detail-header">
+    {% if artifact.image_path %}
+    <img src="{{ artifact.image_path }}" alt="{{ artifact.primary_type }}">
+    {% endif %}
+
+    <div class="detail-info">
+        <dl>
+            <dt>Type</dt>
+            <dd style="text-transform:capitalize;">{{ artifact.primary_type }}</dd>
+
+            <dt>Confidence</dt>
+            <dd>
+                <span class="confidence-badge badge-{{ artifact.confidence_level }}">
+                    {{ (artifact.confidence * 100) | round(1) }}% &mdash; {{ artifact.confidence_level }}
+                </span>
+            </dd>
+
+            {% if artifact.site_name %}
+            <dt>Site</dt>
+            <dd>{{ artifact.site_name }}</dd>
+            {% endif %}
+
+            {% if artifact.location %}
+            <dt>Location</dt>
+            <dd>{{ artifact.location }}</dd>
+            {% endif %}
+
+            {% if artifact.layer_context %}
+            <dt>Layer / Context</dt>
+            <dd>{{ artifact.layer_context }}</dd>
+            {% endif %}
+
+            {% if artifact.finder %}
+            <dt>Finder</dt>
+            <dd>{{ artifact.finder }}</dd>
+            {% endif %}
+
+            <dt>Recorded</dt>
+            <dd>{{ artifact.created_at.strftime("%Y-%m-%d %H:%M UTC") if artifact.created_at else "Unknown" }}</dd>
+        </dl>
+    </div>
+</div>
+
+{% if artifact.notes %}
+<div class="card">
+    <h3 class="card-title">Notes</h3>
+    <p>{{ artifact.notes }}</p>
+</div>
+{% endif %}
+
+{% if scores %}
+<div class="card">
+    <h3 class="card-title">Classification Scores</h3>
+    {% for score in scores %}
+    <div class="confidence-bar-container">
+        <div class="confidence-label">
+            <span>{{ score.display_name if score.display_name else score.category | title }}</span>
+            <span>{{ (score.confidence * 100) | round(1) }}%</span>
+        </div>
+        <div class="confidence-bar">
+            {% if score.confidence >= 0.8 %}
+                {% set bar_class = "confidence-high" %}
+            {% elif score.confidence >= 0.5 %}
+                {% set bar_class = "confidence-medium" %}
+            {% else %}
+                {% set bar_class = "confidence-low" %}
+            {% endif %}
+            <div class="confidence-fill {{ bar_class }}" style="width: {{ (score.confidence * 100) | round(1) }}%"></div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="action-row">
+    <a href="/catalog" class="btn btn-outline">Back to Catalog</a>
+    <form method="post" action="/catalog/{{ artifact.id }}/delete" style="display:inline;">
+        <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this artifact record?')">Delete</button>
+    </form>
+</div>
+
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">&#10060;</div>
+    <h2>Artifact not found</h2>
+    <p>The requested artifact record does not exist.</p>
+    <a href="/catalog" class="btn btn-outline mt-2">Back to Catalog</a>
+</div>
+{% endif %}
+{% endblock %}

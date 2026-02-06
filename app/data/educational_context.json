@@ -1,0 +1,101 @@
+{
+    "pottery": {
+        "what_is_it": "This looks like a piece of pottery -- an object made from clay that was shaped and then fired (heated) to make it hard and durable. People have been making pottery for over 20,000 years!",
+        "why_interesting": "Pottery is one of the most common and important finds in archaeology. The style, decoration, and clay composition can tell us about trade routes, daily life, cooking practices, and cultural traditions of ancient peoples.",
+        "what_to_do": [
+            "Do NOT wash or clean it -- dirt and residues can contain valuable information",
+            "Note exactly where you found it and take a photo of the spot",
+            "Handle it gently, supporting it from underneath",
+            "Contact your local archaeological authority or museum"
+        ],
+        "fun_fact": "Archaeologists can sometimes identify what was cooked in ancient pots by analyzing tiny traces of food residue absorbed into the clay!"
+    },
+    "tools": {
+        "what_is_it": "This appears to be a tool -- an object that was shaped or modified by people to perform a specific task. Ancient tools could be made from stone, bone, metal, or wood.",
+        "why_interesting": "Tools tell us about the technology, skills, and daily activities of past peoples. A simple stone blade might have been used for everything from butchering animals to harvesting grain to working leather.",
+        "what_to_do": [
+            "Be careful of sharp edges -- ancient tools can still cut!",
+            "Do not try to sharpen, clean, or modify the object",
+            "Record where you found it and what was around it",
+            "A specialist can identify the tool type and how it was used"
+        ],
+        "fun_fact": "The oldest known stone tools are over 3 million years old, meaning our distant ancestors were making tools long before modern humans even existed!"
+    },
+    "bones": {
+        "what_is_it": "This looks like a bone fragment -- possibly from an animal that was eaten, used for tools, or that died naturally at the site. Bones are very common on archaeological sites.",
+        "why_interesting": "Animal bones tell archaeologists about what people ate, how they hunted or raised animals, what the local environment was like, and sometimes about trade in animal products. Some bones were also carved into tools or decorations.",
+        "what_to_do": [
+            "Handle very gently -- old bones can be fragile",
+            "Do NOT attempt to identify if it might be human bone -- contact authorities immediately",
+            "Keep it in conditions similar to where it was found (don't let it dry out rapidly)",
+            "Note the exact location and any associated objects"
+        ],
+        "fun_fact": "By studying cut marks on ancient animal bones, archaeologists can figure out which tools were used for butchering and what parts of the animal were most valued!"
+    },
+    "coins": {
+        "what_is_it": "This looks like it could be a coin or similar small metal disc. Coins are among the most exciting archaeological finds because they often have dates, names, and images that help us understand the past.",
+        "why_interesting": "Coins are fantastic dating tools -- they often have the name of the ruler and sometimes the year they were made. They also tell us about trade networks, economic systems, and political power. Finding a coin far from where it was minted shows ancient trade connections.",
+        "what_to_do": [
+            "Do NOT try to clean or polish it -- cleaning can destroy valuable surface detail",
+            "Handle it by the edges if possible",
+            "Photograph both sides with a ruler for scale",
+            "Report the find -- in many countries, coin finds must be reported to authorities"
+        ],
+        "fun_fact": "Some of the first coins were made in ancient Lydia (modern Turkey) around 600 BC, and were stamped with a lion's head!"
+    },
+    "textiles": {
+        "what_is_it": "This appears to be a textile or fabric fragment -- a woven, knitted, or otherwise constructed material made from natural or processed fibers. Textiles rarely survive in archaeology, making this a special find.",
+        "why_interesting": "Because textiles rarely survive underground, any piece tells us about weaving technology, clothing, trade in fabrics and dyes, and daily life. The type of fiber, weave pattern, and dye can all provide historical clues.",
+        "what_to_do": [
+            "Handle with extreme care -- archaeological textiles are very fragile",
+            "Keep it in the same moisture conditions as where it was found",
+            "Do not try to unfold, stretch, or wash it",
+            "This needs specialist conservation as soon as possible"
+        ],
+        "fun_fact": "The oldest known textiles, found in a cave in Georgia, are over 30,000 years old and were dyed with plant colors!"
+    },
+    "metal": {
+        "what_is_it": "This appears to be a metal object -- possibly made from iron, copper, bronze, silver, or gold. Metals have been worked by humans for thousands of years, and metal objects can range from simple nails to elaborate jewelry.",
+        "why_interesting": "Metal objects reveal a lot about technological development. The type of metal, how it was shaped (cast, hammered, welded), and its form all provide clues about the culture and time period. Metalworking was a major technological revolution in human history.",
+        "what_to_do": [
+            "Don't try to remove rust or corrosion -- it can be protective and informative",
+            "Handle carefully, especially if corroded (it may be fragile)",
+            "Keep it dry to prevent further corrosion",
+            "A conservator can stabilize it and reveal hidden details under the corrosion"
+        ],
+        "fun_fact": "Bronze Age smiths discovered that mixing copper with tin creates bronze, which is harder than either metal alone -- this was one of humanity's first engineered materials!"
+    },
+    "stone": {
+        "what_is_it": "This looks like a stone that may have been shaped or used by people. Worked stone can show flaking, grinding, polishing, or other signs of human modification.",
+        "why_interesting": "Stone was the primary material for tools during the vast majority of human history (the Stone Age lasted from about 3 million years ago to about 5,000 years ago). The type of stone, how it was worked, and its shape can tell us about the technology and culture of its makers.",
+        "what_to_do": [
+            "Look for signs of human modification: flake scars, grinding marks, or unusual shaping",
+            "Note the type of stone -- some materials were traded over long distances",
+            "Record exactly where you found it",
+            "A lithics specialist can determine if it was humanly modified"
+        ],
+        "fun_fact": "Ancient peoples sometimes traded desirable stone materials like obsidian (volcanic glass) over hundreds of kilometers, creating some of the earliest long-distance trade networks!"
+    },
+    "glass": {
+        "what_is_it": "This appears to be a piece of glass -- a material made by melting sand with other ingredients at very high temperatures. Ancient glass comes in many colors and forms, from vessels to beads to window panes.",
+        "why_interesting": "Glass production required specialized knowledge and high temperatures, so glass objects tell us about ancient technology, trade, and craftsmanship. The color, form, and manufacturing technique of glass changed over time, making it useful for dating.",
+        "what_to_do": [
+            "Handle carefully -- glass edges can be sharp even after centuries",
+            "Note the color, any patterns, and whether it's transparent or opaque",
+            "Do not attempt to clean it -- iridescent layers are actually ancient surface weathering",
+            "Photograph it with light behind it to show color and transparency"
+        ],
+        "fun_fact": "The ancient Egyptians were among the first to make glass around 3,500 years ago. Early glass was considered as precious as gemstones!"
+    },
+    "organic": {
+        "what_is_it": "This appears to be an organic material -- something made from plant or animal matter like wood, leather, shell, or plant fibers. Organic materials usually decay quickly, so finding preserved examples is unusual and valuable.",
+        "why_interesting": "Organic materials give us direct evidence of things that normally don't survive: wooden tools, leather clothing, woven baskets, shell ornaments. They tell us about crafts, daily life, and the natural environment in ways that stone and metal cannot.",
+        "what_to_do": [
+            "This is time-sensitive -- organic materials can deteriorate quickly once excavated",
+            "Keep it in the same moisture conditions as where it was found",
+            "Do NOT let it dry out or get too wet",
+            "Contact a conservator as soon as possible for preservation guidance"
+        ],
+        "fun_fact": "Some of the best-preserved organic artifacts come from peat bogs, where the acidic, oxygen-free water can preserve wood, leather, and even human bodies for thousands of years!"
+    }
+}

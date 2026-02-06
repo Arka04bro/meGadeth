@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Archaeological Methods{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Archaeological Methods Reference</h1>
+<p class="subtitle">Excavation techniques, documentation, artifact handling, and conservation.</p>
+
+<div class="search-box">
+    <input type="text" id="methodologySearch" placeholder="Search topics..." aria-label="Search methodology topics">
+</div>
+
+{% for section in sections %}
+<div class="card mb-2">
+    <h2 class="card-title">{{ section.title }}</h2>
+
+    {% for sub in section.subsections %}
+    <div class="accordion-item">
+        <button class="accordion-header">{{ sub.title }}</button>
+        <div class="accordion-body">
+            <p>{{ sub.content }}</p>
+
+            {% if sub.get("steps") %}
+            <h4>Procedure</h4>
+            <ol>
+                {% for step in sub.steps %}
+                <li>{{ step }}</li>
+                {% endfor %}
+            </ol>
+            {% endif %}
+
+            {% if sub.get("warning") %}
+            <div class="warning-box">
+                <strong>Important:</strong> {{ sub.warning }}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endfor %}
+{% endblock %}

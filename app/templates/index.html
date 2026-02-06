@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Archaeological Field Assistant{% endblock %}
+
+{% block content %}
+<div class="text-center mb-3">
+    <h1 class="page-title">Archaeological Field Assistant</h1>
+    <p class="subtitle">Computer vision-powered artifact analysis for field archaeology</p>
+</div>
+
+<div class="dashboard-grid">
+    <a href="/identify" class="dashboard-card">
+        <div class="card-icon">&#128270;</div>
+        <h2>Identify Artifact</h2>
+        <p>Upload an artifact photo for classification across 9 categories with confidence scores and analysis.</p>
+    </a>
+
+    <a href="/beginner" class="dashboard-card">
+        <div class="card-icon">&#10067;</div>
+        <h2>What is this?</h2>
+        <p>Beginner-friendly identification with plain-language explanations and handling guidance.</p>
+    </a>
+
+    <a href="/methodology" class="dashboard-card">
+        <div class="card-icon">&#128214;</div>
+        <h2>Methods Reference</h2>
+        <p>Excavation techniques, documentation protocols, artifact handling, and conservation basics.</p>
+    </a>
+
+    <a href="/catalog" class="dashboard-card">
+        <div class="card-icon">&#128451;</div>
+        <h2>Artifact Catalog</h2>
+        <p>Browse, search, and export your saved artifact records.</p>
+    </a>
+</div>
+
+<div class="card mt-3 text-center">
+    <p><strong>Note:</strong> This tool provides preliminary computer vision analysis only.
+    Always consult with professional archaeologists for significant finds.
+    Classifications should be verified by a specialist.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,216 @@
+{
+    "sections": [
+        {
+            "title": "Excavation Techniques",
+            "subsections": [
+                {
+                    "title": "Grid Systems",
+                    "content": "Archaeological excavations use grid systems to maintain spatial control. The site is divided into squares (typically 1m x 1m or 5m x 5m) using a coordinate system. Every find is recorded by its grid position, allowing accurate spatial analysis later.",
+                    "steps": [
+                        "Establish a site datum point (a fixed reference point)",
+                        "Set up a baseline using a tape measure or total station",
+                        "Mark grid squares with pegs and string",
+                        "Label each square with coordinates (e.g., N5/E10)",
+                        "Maintain grid lines throughout the excavation"
+                    ]
+                },
+                {
+                    "title": "Troweling and Excavation",
+                    "content": "The pointing trowel (typically a 4-inch Marshalltown WHS trowel) is the archaeologist's primary tool. Proper troweling technique ensures clean surfaces and precise context separation.",
+                    "steps": [
+                        "Hold the trowel at a low angle to the surface",
+                        "Scrape in one direction to create a clean, even surface",
+                        "Watch for color and texture changes that indicate context boundaries",
+                        "Remove soil in thin, even layers (typically 5-10cm spits)",
+                        "Collect all soil from each context for sieving"
+                    ],
+                    "warning": "Never dig through a context boundary without recording it first. Context relationships are destroyed forever by excavation."
+                },
+                {
+                    "title": "Section Drawing",
+                    "content": "Sections (vertical profiles of the trench walls) show the stratigraphic sequence -- the layers of soil that built up over time. Recording sections is essential for understanding site chronology.",
+                    "steps": [
+                        "Clean the section face with a trowel to reveal layers",
+                        "Set up a horizontal string line at a known height",
+                        "Draw each layer at a standard scale (usually 1:10 or 1:20)",
+                        "Record the color, texture, and inclusions of each layer",
+                        "Note the relationships between layers (which is above, below, or cuts which)"
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Documentation Protocols",
+            "subsections": [
+                {
+                    "title": "Context Recording",
+                    "content": "Every distinct layer, fill, cut, or feature is given a unique context number and recorded on a context sheet. This is the fundamental unit of archaeological recording.",
+                    "steps": [
+                        "Assign a unique context number from the running sequence",
+                        "Complete a context sheet describing: type, color, composition, compaction, inclusions",
+                        "Record spatial extent (dimensions, levels, grid location)",
+                        "Note stratigraphic relationships (above, below, same as, cut by)",
+                        "Take photographs before and after excavation",
+                        "Draw the context in plan at the appropriate scale"
+                    ]
+                },
+                {
+                    "title": "Photography Standards",
+                    "content": "Photographs provide a permanent visual record. They should be taken systematically and include proper identification.",
+                    "steps": [
+                        "Always include a north arrow and scale bar in the frame",
+                        "Include a photo board showing site code, context number, date, and direction",
+                        "Take overview shots before detailed close-ups",
+                        "Use consistent lighting (avoid harsh shadows when possible)",
+                        "Photograph from directly overhead (plan view) and from the side (section view)",
+                        "Keep a photo register linking each image to its context"
+                    ]
+                },
+                {
+                    "title": "Finds Processing",
+                    "content": "All finds must be accurately labeled and stored to maintain their link to the context where they were found. This provenance information is critical for interpretation.",
+                    "steps": [
+                        "Label finds bags with: site code, context number, date, material type",
+                        "Keep different material types separate (pottery, bone, metal, etc.)",
+                        "Special finds (unusual or significant items) get individual small-find numbers",
+                        "Wash robust finds (pottery, stone) gently; leave fragile items unwashed",
+                        "Mark washed finds with their context number in permanent ink",
+                        "Enter all finds in the finds database or register"
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Artifact Handling",
+            "subsections": [
+                {
+                    "title": "Ceramics / Pottery",
+                    "content": "Pottery is generally robust but can be fragile when freshly excavated. Proper handling ensures diagnostic features are preserved.",
+                    "steps": [
+                        "Lift pieces carefully, supporting from underneath",
+                        "Do not stack sherds on top of each other",
+                        "Bag separately from other material types",
+                        "Most pottery can be gently washed with water and a soft brush",
+                        "Allow to dry completely before marking or bagging for storage",
+                        "Never use adhesive tape directly on pottery surfaces"
+                    ]
+                },
+                {
+                    "title": "Metal Objects",
+                    "content": "Metals are often in a fragile, corroded state. Corrosion products can contain important information and should not be removed in the field.",
+                    "steps": [
+                        "Do not attempt to clean, scrape, or polish metal finds",
+                        "Lift carefully using padded support",
+                        "Wrap in acid-free tissue and place in a padded container",
+                        "Keep iron objects dry -- store with silica gel if possible",
+                        "Copper alloy and silver can be stored in sealed bags",
+                        "Record any associated materials (wood from a handle, textile from a sheath)"
+                    ],
+                    "warning": "Iron objects can deteriorate rapidly after excavation. Consult a conservator as soon as possible for significant metal finds."
+                },
+                {
+                    "title": "Bone and Organic Materials",
+                    "content": "Organic materials (bone, wood, leather, textiles) are sensitive to changes in moisture and temperature. Maintaining stable conditions is essential.",
+                    "steps": [
+                        "Handle with clean hands or wear nitrile gloves",
+                        "Support fragile bones along their full length when lifting",
+                        "Do NOT let waterlogged organic material dry out",
+                        "Store wet finds in sealed bags with a small amount of site water",
+                        "Keep dry organic finds in stable, dry conditions",
+                        "If human remains are suspected, stop work and contact the appropriate authority"
+                    ],
+                    "warning": "If you encounter what may be human remains, STOP EXCAVATION immediately and contact your site director and local authorities. Human remains are subject to specific legal requirements."
+                },
+                {
+                    "title": "Glass",
+                    "content": "Archaeological glass may appear iridescent or opaque due to weathering. It can be deceptively fragile.",
+                    "steps": [
+                        "Handle with padded support",
+                        "Do not attempt to remove iridescent surface layers (they are part of the object)",
+                        "Bag individually with padding to prevent contact between pieces",
+                        "Keep dry",
+                        "Note the color when first exposed, as it may change"
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Conservation Basics",
+            "subsections": [
+                {
+                    "title": "Field Conservation Principles",
+                    "content": "The goal of field conservation is to stabilize objects until they can reach a specialist conservator. The key principle is: do no harm.",
+                    "steps": [
+                        "Document the object's condition before any intervention",
+                        "Maintain the environment the object was found in (wet stays wet, dry stays dry)",
+                        "Use reversible methods only -- nothing permanent",
+                        "If in doubt, do less rather than more",
+                        "Contact a conservator for advice on significant or fragile finds"
+                    ]
+                },
+                {
+                    "title": "Storage and Environment",
+                    "content": "Proper storage prevents deterioration between excavation and specialist analysis.",
+                    "steps": [
+                        "Use acid-free tissue and boxes for dry finds",
+                        "Store metals with silica gel to control humidity",
+                        "Keep waterlogged materials in sealed containers with site water",
+                        "Store finds in a cool, stable environment away from direct sunlight",
+                        "Check stored finds regularly for signs of deterioration",
+                        "Maintain a storage register with locations and conditions"
+                    ]
+                },
+                {
+                    "title": "Emergency Stabilization",
+                    "content": "Sometimes objects need immediate attention to prevent loss. These techniques are for emergency use only.",
+                    "steps": [
+                        "Fragile objects can be block-lifted with surrounding soil for lab excavation",
+                        "Bandaging with plaster or Mod-Roc can stabilize crumbling objects",
+                        "Cyclododecane (a temporary consolidant) can protect surfaces during lifting",
+                        "Aluminum foil can create a temporary support cradle",
+                        "Always photograph and record before any intervention"
+                    ],
+                    "warning": "Emergency stabilization should only be attempted if the object is at risk of imminent loss. When in doubt, protect it in situ and seek expert advice."
+                }
+            ]
+        },
+        {
+            "title": "Legal and Ethical Considerations",
+            "subsections": [
+                {
+                    "title": "Permissions and Permits",
+                    "content": "Archaeological excavation is regulated by law in most countries. Digging without proper authorization is illegal and destructive.",
+                    "steps": [
+                        "Obtain all necessary permits before excavation begins",
+                        "Follow the conditions of your permit exactly",
+                        "Report significant finds as required by local law",
+                        "In many countries, all archaeological finds belong to the state",
+                        "Metal detecting on archaeological sites usually requires specific permission"
+                    ],
+                    "warning": "Unauthorized excavation or artifact removal is illegal in most jurisdictions and causes irreversible damage to the archaeological record."
+                },
+                {
+                    "title": "Reporting Obligations",
+                    "content": "Most jurisdictions have legal requirements for reporting archaeological discoveries, especially for certain categories of find.",
+                    "steps": [
+                        "Report finds of treasure, precious metals, and human remains as required by law",
+                        "File site reports and submit finds to the appropriate repository",
+                        "Maintain accurate records that can be archived for future researchers",
+                        "Publish results to make them available to the wider community"
+                    ]
+                },
+                {
+                    "title": "Cultural Sensitivity",
+                    "content": "Archaeological sites and objects may hold deep cultural or spiritual significance for descendant communities and indigenous peoples.",
+                    "steps": [
+                        "Consult with relevant communities before beginning work",
+                        "Respect cultural protocols and sacred sites",
+                        "Handle human remains and sacred objects with appropriate respect",
+                        "Involve community representatives in decision-making",
+                        "Consider the impact of your work on living communities"
+                    ]
+                }
+            ]
+        }
+    ]
+}

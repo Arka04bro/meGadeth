@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}What is this?{% endblock %}
+
+{% block content %}
+<h1 class="page-title">What is this?</h1>
+<p class="subtitle">Take a photo or choose a file, and we'll help you understand what you've found.</p>
+
+<div class="card">
+    <form method="post" enctype="multipart/form-data" action="/beginner">
+        <div class="upload-zone">
+            <div class="upload-icon">&#128248;</div>
+            <p><strong>Tap to take a photo or choose a file</strong></p>
+            <p>We'll tell you what it might be in plain language</p>
+            <input type="file" name="image" accept="image/*" capture="environment" style="display:none" required>
+            <img class="upload-preview" alt="Preview">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">What is this?</button>
+    </form>
+</div>
+
+{% if result %}
+<div class="result-section">
+    {% if image_url %}
+    <div class="text-center">
+        <img src="{{ image_url }}" alt="Your find" class="result-image">
+    </div>
+    {% endif %}
+
+    <div class="beginner-result card">
+        <h2>{{ confidence_text }} a {{ result.top_category | title }} artifact</h2>
+
+        {% if edu %}
+        <div class="info-section">
+            <h3>What is it?</h3>
+            <p>{{ edu.get("what_is_it", "This object needs further examination by a specialist.") }}</p>
+        </div>
+
+        <div class="info-section">
+            <h3>Why might this be interesting?</h3>
+            <p>{{ edu.get("why_interesting", "All archaeological finds contribute to our understanding of the past.") }}</p>
+        </div>
+
+        <div class="info-section">
+            <h3>What should I do?</h3>
+            <ul>
+                {% for step in edu.get("what_to_do", []) %}
+                <li>{{ step }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        {% if edu.get("fun_fact") %}
+        <div class="info-section" style="background: rgba(193,120,23,0.08);">
+            <h3>Did you know?</h3>
+            <p>{{ edu.fun_fact }}</p>
+        </div>
+        {% endif %}
+        {% endif %}
+
+        <div class="action-row" style="justify-content: center;">
+            <a href="/beginner" class="btn btn-primary">Try Another Photo</a>
+            <a href="/methodology" class="btn btn-outline">How to Handle Finds</a>
+        </div>
+    </div>
+
+    <div class="card text-center">
+        <p><strong>Remember:</strong> This is a preliminary computer vision analysis.
+        Always consult with a professional archaeologist for proper identification.
+        Do not clean, modify, or remove artifacts from their findspot without expert guidance.</p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

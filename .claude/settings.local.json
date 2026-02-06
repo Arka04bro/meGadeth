@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "WebSearch",
+      "Bash(pip install:*)",
+      "Bash(python -m pytest:*)",
+      "Bash(python run.py:*)",
+      "Bash(python:*)",
+      "Bash(python -c:*)",
+      "Bash(git init:*)",
+      "Bash(git remote:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

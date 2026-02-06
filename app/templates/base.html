@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Archaeological Field Assistant{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header class="app-header">
+        <nav class="main-nav">
+            <a href="/" class="nav-brand">Field Assistant</a>
+            <button class="nav-toggle" aria-label="Menu" id="navToggle">&#9776;</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/identify">Identify</a></li>
+                <li><a href="/beginner">What is this?</a></li>
+                <li><a href="/methodology">Methods</a></li>
+                <li><a href="/catalog">Catalog</a></li>
+                <li><a href="/camera">Camera</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="app-footer">
+        <p>Archaeological Field Assistant v1.0 &mdash; Preliminary analysis only. Always consult a specialist.</p>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,76 @@
+{
+    "classes": [
+        {
+            "id": 0,
+            "name": "pottery",
+            "display": "Pottery / Ceramics",
+            "description": "Ceramic fragments, vessels, figurines, tiles, and other fired clay objects.",
+            "subtypes": ["wheel-thrown", "hand-built", "coil", "slab", "mold-made"],
+            "common_features": ["fabric color", "temper", "surface treatment", "form"]
+        },
+        {
+            "id": 1,
+            "name": "tools",
+            "display": "Tools / Implements",
+            "description": "Stone, metal, or bone tools including blades, scrapers, points, and grinding implements.",
+            "subtypes": ["blade", "scraper", "point", "axe", "grinding stone"],
+            "common_features": ["edge modification", "use-wear", "hafting", "material"]
+        },
+        {
+            "id": 2,
+            "name": "bones",
+            "display": "Bones / Faunal Remains",
+            "description": "Animal or human skeletal remains, teeth, antler, and horn fragments.",
+            "subtypes": ["long bone", "flat bone", "tooth", "antler", "worked bone"],
+            "common_features": ["cortical surface", "butchery marks", "burning", "pathology"]
+        },
+        {
+            "id": 3,
+            "name": "coins",
+            "display": "Coins / Numismatics",
+            "description": "Coins, tokens, medals, and other monetary objects.",
+            "subtypes": ["copper alloy", "silver", "gold", "token", "seal"],
+            "common_features": ["inscriptions", "portraits", "denomination", "mint marks"]
+        },
+        {
+            "id": 4,
+            "name": "textiles",
+            "display": "Textiles / Fibers",
+            "description": "Woven fabrics, cordage, basketry, and other fiber-based materials.",
+            "subtypes": ["woven", "knitted", "felted", "cordage", "basketry"],
+            "common_features": ["weave structure", "fiber type", "dye residues", "thread count"]
+        },
+        {
+            "id": 5,
+            "name": "metal",
+            "display": "Metalwork",
+            "description": "Metal artifacts including jewelry, tools, weapons, and structural fittings.",
+            "subtypes": ["iron", "copper alloy", "silver", "gold", "lead"],
+            "common_features": ["corrosion", "manufacturing technique", "decoration", "form"]
+        },
+        {
+            "id": 6,
+            "name": "stone",
+            "display": "Stone Objects",
+            "description": "Worked or modified stone objects including flaked tools, ground stone, and architectural fragments.",
+            "subtypes": ["flaked", "ground", "polished", "pecked", "architectural"],
+            "common_features": ["raw material", "flaking pattern", "polish", "shaping"]
+        },
+        {
+            "id": 7,
+            "name": "glass",
+            "display": "Glass",
+            "description": "Glass vessels, beads, window fragments, and other glass objects.",
+            "subtypes": ["vessel", "bead", "window", "mosaic", "decorative"],
+            "common_features": ["color", "transparency", "technique", "decoration"]
+        },
+        {
+            "id": 8,
+            "name": "organic",
+            "display": "Organic Materials",
+            "description": "Wood, leather, shell, ivory, and other organic archaeological materials.",
+            "subtypes": ["wood", "leather", "shell", "ivory", "plant material"],
+            "common_features": ["preservation state", "working marks", "species", "form"]
+        }
+    ]
+}

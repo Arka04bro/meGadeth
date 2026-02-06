@@ -1,0 +1,9 @@
+pottery
+tools
+bones
+coins
+textiles
+metal
+stone
+glass
+organic

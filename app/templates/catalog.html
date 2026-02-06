@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Artifact Catalog{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Artifact Catalog</h1>
+<p class="subtitle">{{ total }} artifact{{ "s" if total != 1 else "" }} recorded.</p>
+
+{% if total > 0 %}
+<div class="search-box">
+    <input type="text" id="catalogSearch" placeholder="Filter artifacts..." aria-label="Filter artifacts">
+</div>
+
+<div class="action-row mb-2">
+    <a href="/catalog/export/csv" class="btn btn-outline">Export CSV</a>
+    <a href="/catalog/export/json" class="btn btn-outline">Export JSON</a>
+</div>
+
+<div class="artifact-grid">
+    {% for artifact in artifacts %}
+    <a href="/catalog/{{ artifact.id }}" class="artifact-card">
+        {% if artifact.image_path %}
+        <img src="{{ artifact.image_path }}" alt="{{ artifact.primary_type }}" loading="lazy">
+        {% else %}
+        <div style="height:180px;background:var(--border);display:flex;align-items:center;justify-content:center;">
+            No image
+        </div>
+        {% endif %}
+        <div class="artifact-card-body">
+            <div class="type-label">{{ artifact.primary_type }}</div>
+            <div class="meta">{{ artifact.artifact_id }}</div>
+            {% if artifact.site_name %}
+            <div class="meta">{{ artifact.site_name }}</div>
+            {% endif %}
+            <div class="meta">
+                <span class="confidence-badge badge-{{ artifact.confidence_level }}" style="font-size:0.75rem;padding:2px 8px;">
+                    {{ (artifact.confidence * 100) | round(1) }}%
+                </span>
+            </div>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+
+{% if total_pages > 1 %}
+<div class="pagination">
+    {% if page > 1 %}
+    <a href="/catalog?page={{ page - 1 }}">Prev</a>
+    {% endif %}
+    {% for p in range(1, total_pages + 1) %}
+        {% if p == page %}
+        <span class="active">{{ p }}</span>
+        {% else %}
+        <a href="/catalog?page={{ p }}">{{ p }}</a>
+        {% endif %}
+    {% endfor %}
+    {% if page < total_pages %}
+    <a href="/catalog?page={{ page + 1 }}">Next</a>
+    {% endif %}
+</div>
+{% endif %}
+
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">&#128451;</div>
+    <h2>No artifacts yet</h2>
+    <p>Identify an artifact and save it to start building your catalog.</p>
+    <a href="/identify" class="btn btn-primary mt-2">Identify an Artifact</a>
+</div>
+{% endif %}
+{% endblock %}

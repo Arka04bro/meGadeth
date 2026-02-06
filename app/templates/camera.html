@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Camera{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Live Camera</h1>
+<p class="subtitle">Use your webcam to capture and classify artifacts in real time.</p>
+
+<!-- Webcam Section -->
+<div class="card" id="webcamCard">
+    <div class="text-center">
+        <video id="webcamVideo" autoplay playsinline style="width:100%;max-width:640px;border-radius:var(--radius);background:#000;display:none;"></video>
+        <canvas id="webcamCanvas" style="display:none;"></canvas>
+        <img id="webcamSnapshot" class="result-image" style="display:none;" alt="Snapshot">
+
+        <div id="webcamPlaceholder" class="text-center" style="padding:2rem;">
+            <div style="font-size:3rem;">&#127909;</div>
+            <p>Click below to start your webcam</p>
+        </div>
+
+        <div class="action-row" style="justify-content:center;margin-top:1rem;">
+            <button id="btnStartCam" class="btn btn-primary" onclick="startWebcam()">Start Webcam</button>
+            <button id="btnCapture" class="btn btn-secondary" onclick="captureAndClassify()" style="display:none;">Capture &amp; Classify</button>
+            <button id="btnRetry" class="btn btn-outline" onclick="resetWebcam()" style="display:none;">Try Again</button>
+        </div>
+    </div>
+</div>
+
+<!-- Results Section -->
+<div id="webcamResults" class="result-section" style="display:none;">
+    <div class="result-top" id="resultTop"></div>
+
+    <div class="card">
+        <h3 class="card-title">All Categories</h3>
+        <div id="resultScores"></div>
+    </div>
+
+    <div class="card">
+        <h3 class="card-title">Preliminary Analysis</h3>
+        <div class="analysis-text" id="resultAnalysis"></div>
+    </div>
+</div>
+
+<!-- Loading Spinner -->
+<div id="webcamLoading" class="card text-center" style="display:none;">
+    <p style="font-size:1.2rem;">Analyzing...</p>
+</div>
+
+{% if error %}
+<div class="card">
+    <div class="warning-box">{{ error }}</div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+var video = document.getElementById("webcamVideo");
+var canvas = document.getElementById("webcamCanvas");
+var snapshot = document.getElementById("webcamSnapshot");
+var placeholder = document.getElementById("webcamPlaceholder");
+var btnStart = document.getElementById("btnStartCam");
+var btnCapture = document.getElementById("btnCapture");
+var btnRetry = document.getElementById("btnRetry");
+var resultsDiv = document.getElementById("webcamResults");
+var loadingDiv = document.getElementById("webcamLoading");
+var stream = null;
+
+function startWebcam() {
+    navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false
+    }).then(function(s) {
+        stream = s;
+        video.srcObject = stream;
+        video.style.display = "block";
+        placeholder.style.display = "none";
+        btnStart.style.display = "none";
+        btnCapture.style.display = "inline-flex";
+        snapshot.style.display = "none";
+        btnRetry.style.display = "none";
+        resultsDiv.style.display = "none";
+    }).catch(function(err) {
+        alert("Could not access webcam: " + err.message + "\n\nMake sure you allow camera access in your browser.");
+    });
+}
+
+function captureAndClassify() {
+    if (!stream) return;
+
+    // Capture frame to canvas
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    var ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0);
+
+    // Show snapshot, hide video
+    var dataUrl = canvas.toDataURL("image/jpeg", 0.9);
+    snapshot.src = dataUrl;
+    snapshot.style.display = "block";
+    video.style.display = "none";
+
+    // Stop stream
+    stream.getTracks().forEach(function(t) { t.stop(); });
+    stream = null;
+
+    btnCapture.style.display = "none";
+    btnRetry.style.display = "inline-flex";
+    loadingDiv.style.display = "block";
+    resultsDiv.style.display = "none";
+
+    // Send to server
+    fetch("/camera/webcam", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: dataUrl })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        loadingDiv.style.display = "none";
+        showResults(data);
+    })
+    .catch(function(err) {
+        loadingDiv.style.display = "none";
+        alert("Error: " + err.message);
+    });
+}
+
+function showResults(data) {
+    // Top result
+    var badgeClass = "badge-" + data.confidence_level;
+    var pct = (data.top_confidence * 100).toFixed(1);
+    document.getElementById("resultTop").innerHTML =
+        '<div><span class="type-name">' + capitalize(data.top_category) + '</span></div>' +
+        '<span class="confidence-badge ' + badgeClass + '">' + pct + '% &mdash; ' + data.confidence_level + ' confidence</span>';
+
+    // All scores
+    var scoresHtml = "";
+    data.all_scores.forEach(function(s) {
+        var p = (s.confidence * 100).toFixed(1);
+        var barClass = s.confidence >= 0.8 ? "confidence-high" : (s.confidence >= 0.5 ? "confidence-medium" : "confidence-low");
+        scoresHtml += '<div class="confidence-bar-container">' +
+            '<div class="confidence-label"><span>' + (s.display_name || capitalize(s.category)) + '</span><span>' + p + '%</span></div>' +
+            '<div class="confidence-bar"><div class="confidence-fill ' + barClass + '" style="width:' + p + '%"></div></div></div>';
+    });
+    document.getElementById("resultScores").innerHTML = scoresHtml;
+
+    // Analysis
+    document.getElementById("resultAnalysis").textContent = data.analysis;
+
+    resultsDiv.style.display = "block";
+}
+
+function resetWebcam() {
+    snapshot.style.display = "none";
+    resultsDiv.style.display = "none";
+    btnRetry.style.display = "none";
+    startWebcam();
+}
+
+function capitalize(s) {
+    return s.charAt(0).toUpperCase() + s.slice(1);
+}
+</script>
+{% endblock %}
